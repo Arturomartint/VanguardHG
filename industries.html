@@ -75,7 +75,6 @@
     data-subtitle="{{ industries.hero.subtitle }}"
   ></div>
   <script src="js/page-hero.js"></script>
-    </div>
 
     <!-- ========== INTRO ========== -->
     <section class="section" aria-labelledby="industries-intro-heading">
@@ -86,12 +85,12 @@
           {% for item in industries.intro.paragraphs %}
           <p class="section-text">{{ item }}</p>
           {% endfor %}
-          <span class="cta-ring-wrap">
+          <div class="cta-ring-wrap">
             <span class="cta-ring-spin" aria-hidden="true"></span>
             <div class="cta-ring-inner">
               <a href="request.html" class="cta-ring-btn">Request a Service</a>
             </div>
-          </span>
+          </div>
         </div>
         <div class="split-visual">
           <img

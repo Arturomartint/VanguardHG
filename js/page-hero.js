@@ -2,9 +2,11 @@
   const el = document.getElementById('site-page-hero');
   if (!el) return;
 
-  const crumb    = el.dataset.crumb    || '';
-  const title    = el.dataset.title    || '';
-  const subtitle = el.dataset.subtitle || '';
+  // Text from data-* attributes (edited in Pages CMS) is escaped before it goes into innerHTML.
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const crumb    = esc(el.dataset.crumb    || '');
+  const title    = esc(el.dataset.title    || '');
+  const subtitle = esc(el.dataset.subtitle || '');
 
   el.innerHTML = `
     <div class="page-hero">

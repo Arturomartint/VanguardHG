@@ -75,7 +75,6 @@
     data-subtitle="{{ about.hero.subtitle }}"
   ></div>
   <script src="js/page-hero.js"></script>
-    </div>
 
     <!-- ========== WHO WE ARE ========== -->
     <section class="section" aria-labelledby="who-we-are-heading">
@@ -86,12 +85,12 @@
           {% for item in about.who.paragraphs %}
           <p class="section-text">{{ item }}</p>
           {% endfor %}
-          <span class="cta-ring-wrap">
+          <div class="cta-ring-wrap">
             <span class="cta-ring-spin" aria-hidden="true"></span>
             <div class="cta-ring-inner">
               <a href="request.html" class="cta-ring-btn">Request a Service</a>
             </div>
-          </span>
+          </div>
         </div>
         <div class="split-visual">
           <img
@@ -120,25 +119,25 @@
           <p class="section-text">{{ item }}</p>
           {% endfor %}
           <div class="directors-grid">
-            <button class="director-card director-card--btn" aria-haspopup="dialog" data-bio="michele">
-              <div class="director-avatar">
+            <button type="button" class="director-card director-card--btn" aria-haspopup="dialog" data-bio="michele">
+              <span class="director-avatar">
                 <img src="{{ about.michele.photo }}" alt="{{ about.michele.photo_alt }}" />
-              </div>
-              <div class="director-info">
+              </span>
+              <span class="director-info">
                 <strong>{{ about.michele.card_name }}</strong>
                 <span>{{ about.michele.card_role }}</span>
                 <span class="director-card-cta">Read bio →</span>
-              </div>
+              </span>
             </button>
-            <button class="director-card director-card--btn" aria-haspopup="dialog" data-bio="rodolfo">
-              <div class="director-avatar">
+            <button type="button" class="director-card director-card--btn" aria-haspopup="dialog" data-bio="rodolfo">
+              <span class="director-avatar">
                 <img src="{{ about.rodolfo.photo }}" alt="{{ about.rodolfo.photo_alt }}" />
-              </div>
-              <div class="director-info">
+              </span>
+              <span class="director-info">
                 <strong>{{ about.rodolfo.card_name }}</strong>
                 <span>{{ about.rodolfo.card_role }}</span>
                 <span class="director-card-cta">Read bio →</span>
-              </div>
+              </span>
             </button>
           </div>
         </div>
@@ -216,7 +215,7 @@
 
     <!-- Rodolfo -->
     <dialog class="bio-modal" id="bioRodolfo" aria-labelledby="bioRodolfoName">
-      <button class="bio-modal-close" aria-label="Close">&times;</button>
+      <button type="button" class="bio-modal-close" aria-label="Close">&times;</button>
       <div class="bio-modal-inner">
         <div class="bio-modal-photo">
           <img src="{{ about.rodolfo.photo }}" alt="{{ about.rodolfo.photo_alt }}" />
@@ -235,7 +234,7 @@
 
     <!-- Michele -->
     <dialog class="bio-modal" id="bioMichele" aria-labelledby="bioMicheleName">
-      <button class="bio-modal-close" aria-label="Close">&times;</button>
+      <button type="button" class="bio-modal-close" aria-label="Close">&times;</button>
       <div class="bio-modal-inner">
         <div class="bio-modal-photo">
           <img src="{{ about.michele.photo }}" alt="{{ about.michele.photo_alt }}" />

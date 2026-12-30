@@ -23,7 +23,11 @@
   const drawerClose   = document.getElementById('drawerClose');
 
   if (navToggle && navDrawer && drawerOverlay && drawerClose) {
+    // inert keeps the off-screen drawer out of the Tab order and screen readers while closed.
+    navDrawer.inert = true;
+
     function openDrawer() {
+      navDrawer.inert = false;
       navDrawer.classList.add('open');
       drawerOverlay.classList.add('open');
       navToggle.classList.add('open');
@@ -34,6 +38,7 @@
     }
 
     function closeDrawer() {
+      navDrawer.inert = true;
       navDrawer.classList.remove('open');
       drawerOverlay.classList.remove('open');
       navToggle.classList.remove('open');
@@ -57,7 +62,8 @@
   }
 
   /* ── Scroll-reveal animation ─────────────────────────────── */
-  if ('IntersectionObserver' in window) {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ('IntersectionObserver' in window && !reduceMotion) {
     const revealObserver = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {

@@ -2,9 +2,11 @@
   const el = document.getElementById('site-services');
   if (!el) return;
 
-  const label   = el.dataset.label   || '';
-  const heading = el.dataset.heading || '';
-  const intro   = el.dataset.intro   || '';
+  // Text from data-* attributes (edited in Pages CMS) is escaped before it goes into innerHTML.
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const label   = esc(el.dataset.label   || '');
+  const heading = esc(el.dataset.heading || '');
+  const intro   = esc(el.dataset.intro   || '');
   const cta     = el.dataset.cta !== 'false';
 
   const cardsHTML = el.innerHTML;

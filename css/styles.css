@@ -1896,3 +1896,13 @@ input, select, textarea { font-family: inherit; }
   .cta-ring-inner { width: 100%; }
   .cta-ring-btn { width: 100%; }
 }
+
+/* ── Spam honeypot (Web3Forms botcheck): hidden from people, bots fill it in ── */
+.form-botcheck { display: none; }
+
+/* ── Respect the OS "reduce motion" setting ─────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .cta-ring-spin { animation: none; }
+  .animate-in { animation: none; }
+  html { scroll-behavior: auto; }
+}

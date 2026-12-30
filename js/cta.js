@@ -3,8 +3,10 @@
   if (!el) return;
 
   // Copy comes from content/shared.json via data attributes (editable in Pages CMS).
-  const heading = el.dataset.heading || 'Ready to get started?';
-  const text    = el.dataset.text    || 'Connect with our team to discuss your healthcare workforce needs. We respond within one business day.';
+  // Text from data-* attributes (edited in Pages CMS) is escaped before it goes into innerHTML.
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const heading = esc(el.dataset.heading || 'Ready to get started?');
+  const text    = esc(el.dataset.text    || 'Connect with our team to discuss your healthcare workforce needs. We respond within one business day.');
 
   el.innerHTML = `
     <section class="cta-banner" aria-labelledby="cta-heading">
