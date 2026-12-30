@@ -1,11 +1,11 @@
 {# Site header + mobile drawer. Rendered at build time (was js/nav.js). #}
 {% set currentPage = page.filePathStem | pageFile %}
     <header class="nav-wrapper" id="navbar">
-      <nav class="nav container">
+      <nav class="nav container" aria-label="Main">
         <a href="index.html" class="nav-logo">
           <img src="brand_assets/Logo-Wordmark-Trademark.svg" alt="Vanguard Health Group" class="logo-img" />
         </a>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
         <ul class="nav-links" id="navLinks" role="list">
@@ -19,15 +19,15 @@
     </header>
 
     <div class="nav-drawer-overlay" id="navDrawerOverlay" aria-hidden="true"></div>
-    <aside class="nav-drawer" id="navDrawer" aria-label="Site navigation" aria-hidden="true">
-      <button class="drawer-close" id="drawerClose" aria-label="Close navigation">
+    <aside class="nav-drawer" id="navDrawer" aria-label="Site navigation" inert>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Close navigation">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
       <div class="drawer-logo">
         <img src="brand_assets/Logo-Wordmark-Trademark.svg" alt="Vanguard Health Group" class="drawer-logo-img" />
       </div>
       <div class="drawer-divider"></div>
-      <nav class="drawer-nav">
+      <nav class="drawer-nav" aria-label="Mobile">
         <a href="about.html" class="drawer-item{% if currentPage == 'about.html' %} active{% endif %}">
           <div class="drawer-icon"><img src="Icons/Individuals.svg" alt="" class="icon-img" /></div>
           <div class="drawer-labels">

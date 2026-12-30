@@ -23,16 +23,13 @@
   const drawerClose   = document.getElementById('drawerClose');
 
   if (navToggle && navDrawer && drawerOverlay && drawerClose) {
-    // inert keeps the off-screen drawer out of the Tab order and screen readers while closed.
-    navDrawer.inert = true;
-
+    // The drawer starts with the inert attribute (nav.njk): off-screen links stay out of Tab order and screen readers.
     function openDrawer() {
       navDrawer.inert = false;
       navDrawer.classList.add('open');
       drawerOverlay.classList.add('open');
       navToggle.classList.add('open');
       navToggle.setAttribute('aria-expanded', 'true');
-      navDrawer.setAttribute('aria-hidden', 'false');
       drawerOverlay.removeAttribute('aria-hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -43,7 +40,6 @@
       drawerOverlay.classList.remove('open');
       navToggle.classList.remove('open');
       navToggle.setAttribute('aria-expanded', 'false');
-      navDrawer.setAttribute('aria-hidden', 'true');
       drawerOverlay.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
     }
