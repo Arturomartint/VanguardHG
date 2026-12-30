@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% import "components.njk" as c %}<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -71,18 +71,12 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <div id="site-nav"></div>
-  <script src="js/nav.js"></script>
+  <div id="site-nav">{% include "nav.njk" %}</div>
 
   <main id="main">
 
     <!-- ========== PAGE HERO ========== -->
-  <div id="site-page-hero"
-    data-crumb="{{ request.hero.breadcrumb }}"
-    data-title="{{ request.hero.title }}"
-    data-subtitle="{{ request.hero.subtitle }}"
-  ></div>
-  <script src="js/page-hero.js"></script>
+  <div id="site-page-hero">{{ c.pageHero(request.hero.breadcrumb, request.hero.title, request.hero.subtitle) }}</div>
 
     <!-- ========== REQUEST FORM ========== -->
     <section class="section request-section" aria-labelledby="request-heading">
@@ -209,8 +203,7 @@
 
   </main>
   <!-- ========== FOOTER ========== -->
-  <footer class="footer" id="site-footer"></footer>
-    <script src="js/footer.js"></script>
+  <footer class="footer" id="site-footer">{% include "footer.njk" %}</footer>
   <script src="js/main.js"></script>
 </body>
 </html>

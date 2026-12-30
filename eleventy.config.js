@@ -29,6 +29,11 @@ module.exports = function (eleventyConfig) {
   // Keep the existing URLs (about.html, not about/index.html).
   eleventyConfig.addGlobalData("permalink", () => (data) => `${data.page.filePathStem}.html`);
 
+  // Build-time values for shared components (_includes/).
+  eleventyConfig.addGlobalData("build", { year: new Date().getFullYear() });
+  // "/about" -> "about.html": marks the current page in the nav.
+  eleventyConfig.addFilter("pageFile", (stem) => `${String(stem).split("/").pop()}.html`);
+
   // "**bold**" in a CMS text field becomes <strong>bold</strong>; everything else is escaped.
   eleventyConfig.addFilter("bold", (value) => {
     const esc = String(value ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

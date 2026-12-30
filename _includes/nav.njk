@@ -1,8 +1,5 @@
-(function () {
-  const root = document.getElementById('site-nav');
-  if (!root) return;
-
-  root.innerHTML = `
+{# Site header + mobile drawer. Rendered at build time (was js/nav.js). #}
+{% set currentPage = page.filePathStem | pageFile %}
     <header class="nav-wrapper" id="navbar">
       <nav class="nav container">
         <a href="index.html" class="nav-logo">
@@ -12,11 +9,11 @@
           <span></span><span></span><span></span>
         </button>
         <ul class="nav-links" id="navLinks" role="list">
-          <li><a href="about.html"        class="nav-link">About Us</a></li>
-          <li><a href="services.html"     class="nav-link">Our Services</a></li>
-          <li><a href="industries.html"   class="nav-link">Industries</a></li>
-          <li><a href="work-with-us.html" class="nav-link">Work With Us</a></li>
-          <li><a href="request.html"      class="nav-cta">Request a Service</a></li>
+          <li><a href="about.html"        class="nav-link{% if currentPage == 'about.html' %} active{% endif %}">About Us</a></li>
+          <li><a href="services.html"     class="nav-link{% if currentPage == 'services.html' %} active{% endif %}">Our Services</a></li>
+          <li><a href="industries.html"   class="nav-link{% if currentPage == 'industries.html' %} active{% endif %}">Industries</a></li>
+          <li><a href="work-with-us.html" class="nav-link{% if currentPage == 'work-with-us.html' %} active{% endif %}">Work With Us</a></li>
+          <li><a href="request.html"      class="nav-cta{% if currentPage == 'request.html' %} active{% endif %}">Request a Service</a></li>
         </ul>
       </nav>
     </header>
@@ -31,7 +28,7 @@
       </div>
       <div class="drawer-divider"></div>
       <nav class="drawer-nav">
-        <a href="about.html" class="drawer-item">
+        <a href="about.html" class="drawer-item{% if currentPage == 'about.html' %} active{% endif %}">
           <div class="drawer-icon"><img src="Icons/Individuals.svg" alt="" class="icon-img" /></div>
           <div class="drawer-labels">
             <span class="drawer-label">About Us</span>
@@ -39,7 +36,7 @@
           </div>
         </a>
         <div class="drawer-divider"></div>
-        <a href="services.html" class="drawer-item">
+        <a href="services.html" class="drawer-item{% if currentPage == 'services.html' %} active{% endif %}">
           <div class="drawer-icon"><img src="Icons/Nurse.svg" alt="" class="icon-img" /></div>
           <div class="drawer-labels">
             <span class="drawer-label">Our Services</span>
@@ -47,7 +44,7 @@
           </div>
         </a>
         <div class="drawer-divider"></div>
-        <a href="industries.html" class="drawer-item">
+        <a href="industries.html" class="drawer-item{% if currentPage == 'industries.html' %} active{% endif %}">
           <div class="drawer-icon"><img src="Icons/Hospital.svg" alt="" class="icon-img" /></div>
           <div class="drawer-labels">
             <span class="drawer-label">Industries</span>
@@ -55,7 +52,7 @@
           </div>
         </a>
         <div class="drawer-divider"></div>
-        <a href="work-with-us.html" class="drawer-item">
+        <a href="work-with-us.html" class="drawer-item{% if currentPage == 'work-with-us.html' %} active{% endif %}">
           <div class="drawer-icon"><img src="Icons/Nurse.svg" alt="" class="icon-img" /></div>
           <div class="drawer-labels">
             <span class="drawer-label">Work With Us</span>
@@ -63,7 +60,7 @@
           </div>
         </a>
         <div class="drawer-divider"></div>
-        <a href="request.html" class="drawer-item">
+        <a href="request.html" class="drawer-item{% if currentPage == 'request.html' %} active{% endif %}">
           <div class="drawer-icon">
             <svg class="drawer-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.36 11.36 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.36 11.36 0 0 0 .57 3.57 1 1 0 0 1-.25 1.02z"/></svg>
           </div>
@@ -77,17 +74,6 @@
       <div class="drawer-footer">
         <p><a href="tel:+61423455869">0423 455 869</a></p>
         <p><a href="mailto:info@vanguardhealthgroup.com.au">info@vanguardhealthgroup.com.au</a></p>
-        <p>&copy; 2026 Vanguard Health Group.<br>All rights reserved.</p>
+        <p>&copy; {{ build.year }} Vanguard Health Group.<br>All rights reserved.</p>
       </div>
     </aside>
-  `;
-
-  // Set active state based on current page filename
-  const page = window.location.pathname.split('/').pop() || 'index.html';
-  root.querySelectorAll('.nav-link, .nav-cta').forEach(function (link) {
-    if (link.getAttribute('href') === page) link.classList.add('active');
-  });
-  root.querySelectorAll('.drawer-item').forEach(function (item) {
-    if (item.getAttribute('href') === page) item.classList.add('active');
-  });
-})();

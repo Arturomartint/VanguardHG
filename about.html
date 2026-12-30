@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% import "components.njk" as c %}<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -63,18 +63,12 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <div id="site-nav"></div>
-  <script src="js/nav.js"></script>
+  <div id="site-nav">{% include "nav.njk" %}</div>
 
   <main id="main">
 
     <!-- ========== PAGE HERO ========== -->
-  <div id="site-page-hero"
-    data-crumb="{{ about.hero.breadcrumb }}"
-    data-title="{{ about.hero.title }}"
-    data-subtitle="{{ about.hero.subtitle }}"
-  ></div>
-  <script src="js/page-hero.js"></script>
+  <div id="site-page-hero">{{ c.pageHero(about.hero.breadcrumb, about.hero.title, about.hero.subtitle) }}</div>
 
     <!-- ========== WHO WE ARE ========== -->
     <section class="section" aria-labelledby="who-we-are-heading">
@@ -145,11 +139,7 @@
     </section>
 
     <!-- ========== MISSION & VALUES ========== -->
-    <div id="site-services"
-      data-label="{{ about.mvv.label }}"
-      data-heading="{{ about.mvv.heading }}"
-      data-cta="false"
-    >
+    {% call c.services(about.mvv.label, about.mvv.heading, "", false) %}
       <article class="service-card">
         <div class="service-image-wrap">
           <img src="{{ about.mission.image }}" alt="{{ about.mission.image_alt }}" class="service-img" />
@@ -198,16 +188,13 @@
           </ul>
         </div>
       </article>
-    </div>
-    <script src="js/Maincard.js"></script>
-  <div id="site-cta" data-heading="{{ shared.cta.heading }}" data-text="{{ shared.cta.text }}"></div>
-  <script src="js/cta.js"></script>
+    {% endcall %}
+  <div id="site-cta">{{ c.cta(shared.cta.heading, shared.cta.text) }}</div>
 
 
   </main>
   <!-- ========== FOOTER ========== -->
-  <footer class="footer" id="site-footer"></footer>
-  <script src="js/footer.js"></script>
+  <footer class="footer" id="site-footer">{% include "footer.njk" %}</footer>
 
 
   <!-- ========== BIO MODALS ========== -->

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% import "components.njk" as c %}<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -61,8 +61,7 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <div id="site-nav"></div>
-  <script src="js/nav.js"></script>
+  <div id="site-nav">{% include "nav.njk" %}</div>
 
   <main id="main">
 
@@ -179,10 +178,7 @@
     </section>
 
     <!-- ========== OUR COMMITMENT ========== -->
-    <div id="site-commitment"
-    data-label="{{ home.commitment.label }}"
-    data-heading="{{ home.commitment.heading }}"
-  >
+    {% call c.commitment(home.commitment.label, home.commitment.heading, "", "") %}
     <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Safety.svg" alt="" class="icon-img" />
@@ -211,8 +207,7 @@
             <h3>{{ home.commitment.improvement.title }}</h3>
             <p>{{ home.commitment.improvement.text }}</p>
   </div>
-  </div>
-  <script src="js/commitment.js"></script>
+  {% endcall %}
 
     <!-- ========== SERVICES PREVIEW ========== -->
     <section class="section" aria-labelledby="home-services-heading">
@@ -251,14 +246,12 @@
         </div>
       </div>
     </section>
-  <div id="site-cta" data-heading="{{ shared.cta.heading }}" data-text="{{ shared.cta.text }}"></div>
-  <script src="js/cta.js"></script>
+  <div id="site-cta">{{ c.cta(shared.cta.heading, shared.cta.text) }}</div>
 
 
   </main>
   <!-- ========== FOOTER ========== -->
-  <footer class="footer" id="site-footer"></footer>
-    <script src="js/footer.js"></script>
+  <footer class="footer" id="site-footer">{% include "footer.njk" %}</footer>
   <script src="js/main.js"></script>
 </body>
 </html>

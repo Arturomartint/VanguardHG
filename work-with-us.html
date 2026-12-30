@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+{% import "components.njk" as c %}<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -78,18 +78,12 @@
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to main content</a>
-  <div id="site-nav"></div>
-  <script src="js/nav.js"></script>
+  <div id="site-nav">{% include "nav.njk" %}</div>
 
   <main id="main">
 
     <!-- ========== PAGE HERO ========== -->
-  <div id="site-page-hero"
-    data-crumb="{{ work.hero.breadcrumb }}"
-    data-title="{{ work.hero.title }}"
-    data-subtitle="{{ work.hero.subtitle }}"
-  ></div>
-  <script src="js/page-hero.js"></script>
+  <div id="site-page-hero">{{ c.pageHero(work.hero.breadcrumb, work.hero.title, work.hero.subtitle) }}</div>
 
     <!-- ========== INTRO ========== -->
     <section class="section" aria-labelledby="work-intro-heading">
@@ -112,12 +106,7 @@
     </section>
 
     <!-- ========== BENEFITS ========== -->
-    <div id="site-commitment"
-    data-label="{{ work.benefits.label }}"
-    data-heading="{{ work.benefits.heading }}"
-    data-intro="{{ work.benefits.intro }}"
-    data-cols="3"
-  >
+    {% call c.commitment(work.benefits.label, work.benefits.heading, work.benefits.intro, "3") %}
     <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -160,8 +149,7 @@
             <h3>{{ work.benefits.pay.title }}</h3>
             <p>{{ work.benefits.pay.text }}</p>
   </div>
-  </div>
-  <script src="js/commitment.js"></script>
+  {% endcall %}
 
     <!-- ========== APPLY ========== -->
     <section class="section" aria-labelledby="apply-heading">
@@ -244,14 +232,12 @@
         </div>
       </div>
     </section>
-  <div id="site-cta" data-heading="{{ shared.cta.heading }}" data-text="{{ shared.cta.text }}"></div>
-  <script src="js/cta.js"></script>
+  <div id="site-cta">{{ c.cta(shared.cta.heading, shared.cta.text) }}</div>
 
 
   </main>
   <!-- ========== FOOTER ========== -->
-  <footer class="footer" id="site-footer"></footer>
-    <script src="js/footer.js"></script>
+  <footer class="footer" id="site-footer">{% include "footer.njk" %}</footer>
   <script src="js/main.js"></script>
 </body>
 </html>

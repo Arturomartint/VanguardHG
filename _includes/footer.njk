@@ -1,8 +1,4 @@
-(function () {
-  const el = document.getElementById('site-footer');
-  if (!el) return;
-
-  el.innerHTML = `
+{# Site footer. Rendered at build time (was js/footer.js). #}
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="index.html" class="footer-brand-logo">
@@ -50,9 +46,7 @@
     </div>
     <div class="footer-bottom">
       <div class="container footer-bottom-inner">
-        <p>&copy; 2026 Vanguard Health Group. All rights reserved.</p>
+        <p>&copy; {{ build.year }} Vanguard Health Group. All rights reserved.</p>
         <p class="footer-legal">Privacy Policy &nbsp;&middot;&nbsp; Terms of Service</p>
       </div>
     </div>
-  `;
-})();

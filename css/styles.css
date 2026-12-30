@@ -1906,3 +1906,6 @@ input, select, textarea { font-family: inherit; }
   .animate-in { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* Intro text on dark green sections (was an inline style in js/commitment.js) */
+.section-intro.section-intro--on-dark { color: rgba(255, 255, 255, .75); }
