@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Request a Service | Vanguard Health Group",
+    "description": "Request a healthcare service from Vanguard Health Group. We will respond within one business day."
+  },
+  "hero": {
+    "breadcrumb": "Request a Service",
+    "title": "Request a Service",
+    "subtitle": "Use our simple form to get started. Our team will review your request and contact you within one business day."
+  },
+  "info": {
+    "label": "How It Works",
+    "heading": "Simple. Fast. Reliable.",
+    "text": "Fill in the form with your details and service requirements. Our team will review your request and get in touch promptly to discuss the best solution for your needs.",
+    "image": "brand_assets/RequestaService_Simple fast reliable.JPG",
+    "image_alt": "Vanguard Health Group service request",
+    "note": "A Vanguard Health Group representative will contact you within **one business day** to discuss your needs and next steps."
+  },
+  "steps": {
+    "step1": {
+      "title": "Submit your request",
+      "text": "Fill in the form with your contact details and service requirements."
+    },
+    "step2": {
+      "title": "We review your request",
+      "text": "Our team reviews your request and identifies the best professionals for your needs."
+    },
+    "step3": {
+      "title": "We get in touch",
+      "text": "Within one business day, a Vanguard representative will contact you to discuss next steps."
+    }
+  }
+}

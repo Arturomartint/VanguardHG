@@ -1,0 +1,49 @@
+{
+  "seo": {
+    "title": "Our Services | Vanguard Health Group",
+    "description": "Vanguard Health Group offers nursing services and aged care and disability support across Australia."
+  },
+  "hero": {
+    "breadcrumb": "Our Services",
+    "title": "Our Services",
+    "subtitle": "Flexible, high-quality workforce solutions across nursing and support work, tailored to the needs of every care setting."
+  },
+  "intro": {
+    "paragraphs": [
+      "Vanguard Health Group is a healthcare labour hire agency. We supply qualified nursing and support professionals to aged care providers, disability organisations, hospitals, and community health services across Australia.",
+      "We manage screening, compliance, and workforce coordination end to end, so your organisation can focus on delivering quality care without the overhead of direct recruitment."
+    ],
+    "label": "What We Offer",
+    "heading": "Healthcare professionals, placed where they are needed most",
+    "image": "brand_assets/Our services_Nursing.JPG",
+    "image_alt": "Nursing professional at work"
+  },
+  "nursing": {
+    "title": "Nursing",
+    "text": "Registered Nurses (RNs), Enrolled Nurses (ENs), and Clinical Specialist Nurses across acute care, aged care, disability services, and community health."
+  },
+  "support": {
+    "title": "Aged Care & Disability Support",
+    "text": "Support workers for personal care, residential aged care facilities, and NDIS and community settings."
+  },
+  "standards": {
+    "label": "Our Standards",
+    "heading": "Every professional we place is held to the highest standard",
+    "screened": {
+      "title": "Carefully Screened",
+      "text": "All professionals undergo thorough background checks, reference verification, and credential validation before placement."
+    },
+    "compliant": {
+      "title": "Regulatory Compliant",
+      "text": "We ensure full compliance with Australian legislative requirements, AHPRA registration, and industry standards."
+    },
+    "supported": {
+      "title": "Continuously Supported",
+      "text": "Ongoing supervision, professional development, and a culture of safety and accountability across all placements."
+    },
+    "person": {
+      "title": "Person-Centred Care",
+      "text": "Client safety, dignity, and wellbeing are fundamental to how we match professionals with care settings."
+    }
+  }
+}

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vanguard Health Group supports hospitals, aged care, NDIS providers, insurance, government, and private clients across Australia." />
-  <title>Industries We Serve | Vanguard Health Group</title>
+  <meta name="description" content="{{ industries.seo.description }}" />
+  <title>{{ industries.seo.title }}</title>
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="brand_assets/Favicon.svg" />
   <link rel="apple-touch-icon" href="brand_assets/Apple touch.svg" />
@@ -15,8 +15,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vanguard Health Group" />
   <meta property="og:url" content="https://www.vanguardhealthgroup.com.au/industries.html" />
-  <meta property="og:title" content="Industries We Serve | Vanguard Health Group" />
-  <meta property="og:description" content="Vanguard Health Group supports hospitals, aged care, NDIS providers, insurance, government, and private clients across Australia." />
+  <meta property="og:title" content="{{ industries.seo.title }}" />
+  <meta property="og:description" content="{{ industries.seo.description }}" />
   <meta property="og:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:secure_url" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -24,8 +24,8 @@
   <meta property="og:image:height" content="628" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Industries We Serve | Vanguard Health Group" />
-  <meta name="twitter:description" content="Vanguard Health Group supports hospitals, aged care, NDIS providers, insurance, government, and private clients across Australia." />
+  <meta name="twitter:title" content="{{ industries.seo.title }}" />
+  <meta name="twitter:description" content="{{ industries.seo.description }}" />
   <meta name="twitter:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,9 +70,9 @@
 
     <!-- ========== PAGE HERO ========== -->
   <div id="site-page-hero"
-    data-crumb="Industries"
-    data-title="Industries We Serve"
-    data-subtitle="Our flexible service model allows us to tailor workforce solutions to the unique requirements of each sector we support."
+    data-crumb="{{ industries.hero.breadcrumb }}"
+    data-title="{{ industries.hero.title }}"
+    data-subtitle="{{ industries.hero.subtitle }}"
   ></div>
   <script src="js/page-hero.js"></script>
     </div>
@@ -81,14 +81,11 @@
     <section class="section" aria-labelledby="industries-intro-heading">
       <div class="container split-layout">
         <div class="split-content">
-          <span class="section-label">Who We Support</span>
-          <h2 id="industries-intro-heading" class="section-heading">Supporting a wide range of sectors across Australia</h2>
-          <p class="section-text">
-            Vanguard Health Group supports a diverse range of organisations and individuals, providing reliable healthcare workforce solutions that adapt to the specific needs of each setting.
-          </p>
-          <p class="section-text">
-            Whether you are a large hospital network, an NDIS provider, a government agency, or a private individual seeking support at home, our team is ready to connect you with the right professionals quickly and efficiently.
-          </p>
+          <span class="section-label">{{ industries.intro.label }}</span>
+          <h2 id="industries-intro-heading" class="section-heading">{{ industries.intro.heading }}</h2>
+          {% for item in industries.intro.paragraphs %}
+          <p class="section-text">{{ item }}</p>
+          {% endfor %}
           <span class="cta-ring-wrap">
             <span class="cta-ring-spin" aria-hidden="true"></span>
             <div class="cta-ring-inner">
@@ -98,8 +95,8 @@
         </div>
         <div class="split-visual">
           <img
-            src="brand_assets/Industries_Supporting a wide range of sectors.png"
-            alt="Healthcare sectors Vanguard Health Group supports"
+            src="{{ industries.intro.image }}"
+            alt="{{ industries.intro.image_alt }}"
             class="split-img split-img--no-shadow"
           />
         </div>
@@ -110,59 +107,59 @@
     <section class="section industries-section" style="background:var(--gray-50)" aria-labelledby="industries-grid-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-label">Sectors</span>
-          <h2 id="industries-grid-heading" class="section-heading">Industries &amp; Sectors</h2>
-          <p class="section-intro">From large institutions to private individuals, we tailor our solutions to your unique environment.</p>
+          <span class="section-label">{{ industries.sectors.label }}</span>
+          <h2 id="industries-grid-heading" class="section-heading">{{ industries.sectors.heading }}</h2>
+          <p class="section-intro">{{ industries.sectors.intro }}</p>
         </div>
         <div class="industries-grid">
           <div class="industry-card">
             <div class="industry-icon" aria-hidden="true">
               <img src="Icons/Hospital.svg" alt="" class="icon-img" />
             </div>
-            <span>Hospitals &amp; Healthcare Facilities</span>
+            <span>{{ industries.sectors.cards.hospitals }}</span>
           </div>
           <div class="industry-card">
             <div class="industry-icon" aria-hidden="true">
               <img src="Icons/Age care.svg" alt="" class="icon-img" />
             </div>
-            <span>Aged Care &amp; Residential Facilities</span>
+            <span>{{ industries.sectors.cards.aged_care }}</span>
           </div>
           <div class="industry-card">
             <div class="industry-icon" aria-hidden="true">
               <img src="Icons/NDIS.svg" alt="" class="icon-img" />
             </div>
-            <span>Disability &amp; NDIS Providers</span>
+            <span>{{ industries.sectors.cards.ndis }}</span>
           </div>
           <div class="industry-card">
             <div class="industry-icon" aria-hidden="true">
               <img src="Icons/Community.svg" alt="" class="icon-img" />
             </div>
-            <span>Community Health Organisations</span>
+            <span>{{ industries.sectors.cards.community }}</span>
           </div>
           <div class="industry-card">
             <div class="industry-icon" aria-hidden="true">
               <img src="Icons/Insurance.svg" alt="" class="icon-img" />
             </div>
-            <span>Corporate &amp; Insurance</span>
+            <span>{{ industries.sectors.cards.insurance }}</span>
           </div>
           <div class="industry-card">
             <div class="industry-icon" aria-hidden="true">
               <img src="Icons/Goverment.svg" alt="" class="icon-img" />
             </div>
-            <span>Government &amp; Public Sector</span>
+            <span>{{ industries.sectors.cards.government }}</span>
           </div>
           <div class="industry-card">
             <div class="industry-icon" aria-hidden="true">
               <img src="Icons/Individuals.svg" alt="" class="icon-img" />
             </div>
-            <span>Private Individuals &amp; Families</span>
+            <span>{{ industries.sectors.cards.private }}</span>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========== FUNDING TYPES ========== -->
-  <div id="site-cta"></div>
+  <div id="site-cta" data-heading="{{ shared.cta.heading }}" data-text="{{ shared.cta.text }}"></div>
   <script src="js/cta.js"></script>
 
 

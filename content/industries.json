@@ -1,0 +1,35 @@
+{
+  "seo": {
+    "title": "Industries We Serve | Vanguard Health Group",
+    "description": "Vanguard Health Group supports hospitals, aged care, NDIS providers, insurance, government, and private clients across Australia."
+  },
+  "hero": {
+    "breadcrumb": "Industries",
+    "title": "Industries We Serve",
+    "subtitle": "Our flexible service model allows us to tailor workforce solutions to the unique requirements of each sector we support."
+  },
+  "intro": {
+    "paragraphs": [
+      "Vanguard Health Group supports a diverse range of organisations and individuals, providing reliable healthcare workforce solutions that adapt to the specific needs of each setting.",
+      "Whether you are a large hospital network, an NDIS provider, a government agency, or a private individual seeking support at home, our team is ready to connect you with the right professionals quickly and efficiently."
+    ],
+    "label": "Who We Support",
+    "heading": "Supporting a wide range of sectors across Australia",
+    "image": "brand_assets/Industries_Supporting a wide range of sectors.png",
+    "image_alt": "Healthcare sectors Vanguard Health Group supports"
+  },
+  "sectors": {
+    "label": "Sectors",
+    "heading": "Industries & Sectors",
+    "intro": "From large institutions to private individuals, we tailor our solutions to your unique environment.",
+    "cards": {
+      "hospitals": "Hospitals & Healthcare Facilities",
+      "aged_care": "Aged Care & Residential Facilities",
+      "ndis": "Disability & NDIS Providers",
+      "community": "Community Health Organisations",
+      "insurance": "Corporate & Insurance",
+      "government": "Government & Public Sector",
+      "private": "Private Individuals & Families"
+    }
+  }
+}

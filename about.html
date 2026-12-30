@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Learn about Vanguard Health Group: our story, co-founders, mission, and values." />
-  <title>About Us | Vanguard Health Group</title>
+  <meta name="description" content="{{ about.seo.description }}" />
+  <title>{{ about.seo.title }}</title>
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="brand_assets/Favicon.svg" />
   <link rel="apple-touch-icon" href="brand_assets/Apple touch.svg" />
@@ -15,8 +15,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vanguard Health Group" />
   <meta property="og:url" content="https://www.vanguardhealthgroup.com.au/about.html" />
-  <meta property="og:title" content="About Us | Vanguard Health Group" />
-  <meta property="og:description" content="Learn about Vanguard Health Group: our story, co-founders, mission, and values." />
+  <meta property="og:title" content="{{ about.seo.title }}" />
+  <meta property="og:description" content="{{ about.seo.description }}" />
   <meta property="og:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:secure_url" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -24,8 +24,8 @@
   <meta property="og:image:height" content="628" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="About Us | Vanguard Health Group" />
-  <meta name="twitter:description" content="Learn about Vanguard Health Group: our story, co-founders, mission, and values." />
+  <meta name="twitter:title" content="{{ about.seo.title }}" />
+  <meta name="twitter:description" content="{{ about.seo.description }}" />
   <meta name="twitter:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -70,9 +70,9 @@
 
     <!-- ========== PAGE HERO ========== -->
   <div id="site-page-hero"
-    data-crumb="About Us"
-    data-title="About Us"
-    data-subtitle="Two nurses. One shared vision. A commitment to delivering care that people can truly depend on."
+    data-crumb="{{ about.hero.breadcrumb }}"
+    data-title="{{ about.hero.title }}"
+    data-subtitle="{{ about.hero.subtitle }}"
   ></div>
   <script src="js/page-hero.js"></script>
     </div>
@@ -81,17 +81,11 @@
     <section class="section" aria-labelledby="who-we-are-heading">
       <div class="container split-layout">
         <div class="split-content">
-          <span class="section-label">Who We Are</span>
-          <h2 id="who-we-are-heading" class="section-heading">Delivering workforce solutions across Australian healthcare</h2>
-          <p class="section-text">
-            Vanguard Health Group delivers high-quality, flexible workforce solutions across healthcare and community support. We connect skilled and qualified professionals with organisations and individuals to support the delivery of essential healthcare services across a range of care settings.
-          </p>
-          <p class="section-text">
-            Through a strong focus on workforce capability, service continuity, and quality outcomes, we respond to evolving healthcare needs by providing reliable access to nursing, support, and related services.
-          </p>
-          <p class="section-text">
-            Our approach is grounded in high professional standards, compliance with regulatory requirements, and a commitment to safe, effective, and person-focused care. By strengthening healthcare capacity and supporting service providers and consumers, we contribute to improved well-being and the development of healthier, more resilient communities.
-          </p>
+          <span class="section-label">{{ about.who.label }}</span>
+          <h2 id="who-we-are-heading" class="section-heading">{{ about.who.heading }}</h2>
+          {% for item in about.who.paragraphs %}
+          <p class="section-text">{{ item }}</p>
+          {% endfor %}
           <span class="cta-ring-wrap">
             <span class="cta-ring-spin" aria-hidden="true"></span>
             <div class="cta-ring-inner">
@@ -101,8 +95,8 @@
         </div>
         <div class="split-visual">
           <img
-            src="brand_assets/AboutUs_Delivering workforce.webp"
-            alt="Vanguard Health Group workforce professionals"
+            src="{{ about.who.image }}"
+            alt="{{ about.who.image_alt }}"
             class="split-img"
           />
         </div>
@@ -114,41 +108,35 @@
       <div class="container split-layout split-layout--reverse">
         <div class="split-visual">
           <img
-            src="brand_assets/AboutUs_Whywefounded.JPG"
-            alt="Vanguard Health Group founders and community"
+            src="{{ about.story.image }}"
+            alt="{{ about.story.image_alt }}"
             class="split-img"
           />
         </div>
         <div class="split-content">
-          <span class="section-label">Our Story</span>
-          <h2 id="founders-heading" class="section-heading">Why We Founded Vanguard Health Group</h2>
-          <p class="section-text">
-            Vanguard Health Group was founded by two nurses who have worked extensively across the health, aged care, and community services sectors. Through years of hands-on experience, we consistently witnessed significant gaps in the industry, including unreliable service delivery, poor continuity of care, limited support for carers and nurses, and a lack of accountability for client outcomes.
-          </p>
-          <p class="section-text">
-            We saw the impact these gaps had not only on clients and families, but also on frontline workers who were often unsupported, overstretched, and undervalued.
-          </p>
-          <p class="section-text">
-            Together, we combine practical, frontline understanding with structured governance and operational excellence, enabling us to deliver services that are reliable, ethical, and truly person-centred.
-          </p>
+          <span class="section-label">{{ about.story.label }}</span>
+          <h2 id="founders-heading" class="section-heading">{{ about.story.heading }}</h2>
+          {% for item in about.story.paragraphs %}
+          <p class="section-text">{{ item }}</p>
+          {% endfor %}
           <div class="directors-grid">
             <button class="director-card director-card--btn" aria-haspopup="dialog" data-bio="michele">
               <div class="director-avatar">
-                <img src="brand_assets/Michelle.JPG" alt="Michele Cruz Bucoy" />
+                <img src="{{ about.michele.photo }}" alt="{{ about.michele.photo_alt }}" />
               </div>
               <div class="director-info">
-                <strong>Michele Cruz Bucoy</strong>
-                <span>Co-founder</span>
+                <strong>{{ about.michele.card_name }}</strong>
+                <span>{{ about.michele.card_role }}</span>
                 <span class="director-card-cta">Read bio →</span>
               </div>
             </button>
             <button class="director-card director-card--btn" aria-haspopup="dialog" data-bio="rodolfo">
               <div class="director-avatar">
-                <img src="brand_assets/Rodolfo.JPG" alt="Rodolfo Celis Pereira" />
+                <img src="{{ about.rodolfo.photo }}" alt="{{ about.rodolfo.photo_alt }}" />
               </div>
               <div class="director-info">
-                <strong>Rodolfo Celis Pereira</strong>
-                <span>Co-founder</span>
+                <strong>{{ about.rodolfo.card_name }}</strong>
+                <span>{{ about.rodolfo.card_role }}</span>
                 <span class="director-card-cta">Read bio →</span>
               </div>
             </button>
@@ -159,61 +147,61 @@
 
     <!-- ========== MISSION & VALUES ========== -->
     <div id="site-services"
-      data-label="What Drives Us"
-      data-heading="Mission, Vision &amp; Values"
+      data-label="{{ about.mvv.label }}"
+      data-heading="{{ about.mvv.heading }}"
       data-cta="false"
     >
       <article class="service-card">
         <div class="service-image-wrap">
-          <img src="brand_assets/AboutUs_missionandvalues.JPG" alt="Vanguard Health Group mission in action" class="service-img" />
-          <div class="service-badge">Mission</div>
+          <img src="{{ about.mission.image }}" alt="{{ about.mission.image_alt }}" class="service-img" />
+          <div class="service-badge">{{ about.mission.badge }}</div>
         </div>
         <div class="service-body">
           <div class="service-icon" aria-hidden="true">
             <img src="Icons/Mission.svg" alt="" class="icon-img" />
           </div>
-          <h3>Our Mission</h3>
-          <p>To deliver safe, consistent, and high-quality care and workforce solutions that genuinely support clients, families, and healthcare professionals. We are committed to providing reliable services that people can depend on, supporting and valuing our workforce through strong leadership and clear communication, and operating under robust governance frameworks that prioritise safety, compliance, and accountability.</p>
-          <p>At Vanguard Health Group, we believe quality care is achieved through strong systems, supported people, and clear responsibility. We are dedicated to maintaining that standard across the sector.</p>
+          <h3>{{ about.mission.title }}</h3>
+          {% for item in about.mission.paragraphs %}
+          <p>{{ item }}</p>
+          {% endfor %}
         </div>
       </article>
       <article class="service-card">
         <div class="service-image-wrap">
-          <img src="brand_assets/Index_Helath_workforce_solutions.JPG" alt="Vanguard Health Group vision" class="service-img" />
-          <div class="service-badge">Vision</div>
+          <img src="{{ about.vision.image }}" alt="{{ about.vision.image_alt }}" class="service-img" />
+          <div class="service-badge">{{ about.vision.badge }}</div>
         </div>
         <div class="service-body">
           <div class="service-icon" aria-hidden="true">
             <img src="Icons/Mission.svg" alt="" class="icon-img" />
           </div>
-          <h3>Our Vision</h3>
-          <p>To be the most trusted healthcare workforce partner in Australia, recognised for our integrity, our people, and our unwavering commitment to quality care. We envision a healthcare system where every client receives consistent, dignified support, and every professional is empowered to perform at their best.</p>
-          <p>We are building an organisation that sets the standard for ethical, person-centred workforce solutions across the sector.</p>
+          <h3>{{ about.vision.title }}</h3>
+          {% for item in about.vision.paragraphs %}
+          <p>{{ item }}</p>
+          {% endfor %}
         </div>
       </article>
       <article class="service-card">
         <div class="service-image-wrap">
-          <img src="brand_assets/Our services_Support.JPG" alt="Vanguard Health Group values" class="service-img" />
-          <div class="service-badge">Values</div>
+          <img src="{{ about.values.image }}" alt="{{ about.values.image_alt }}" class="service-img" />
+          <div class="service-badge">{{ about.values.badge }}</div>
         </div>
         <div class="service-body">
           <div class="service-icon" aria-hidden="true">
             <img src="Icons/Values.svg" alt="" class="icon-img" />
           </div>
-          <h3>Our Values</h3>
-          <p>Our values are founded on integrity, excellence, and collaboration.</p>
+          <h3>{{ about.values.title }}</h3>
+          <p>{{ about.values.intro }}</p>
           <ul class="service-list">
-            <li>Integrity &amp; Transparency</li>
-            <li>Excellence</li>
-            <li>Collaboration</li>
-            <li>Respect &amp; Diversity</li>
-            <li>Growth &amp; Impact</li>
+            {% for item in about.values.list %}
+            <li>{{ item }}</li>
+            {% endfor %}
           </ul>
         </div>
       </article>
     </div>
     <script src="js/Maincard.js"></script>
-  <div id="site-cta"></div>
+  <div id="site-cta" data-heading="{{ shared.cta.heading }}" data-text="{{ shared.cta.text }}"></div>
   <script src="js/cta.js"></script>
 
 
@@ -230,18 +218,15 @@
       <button class="bio-modal-close" aria-label="Close">&times;</button>
       <div class="bio-modal-inner">
         <div class="bio-modal-photo">
-          <img src="brand_assets/Rodolfo.JPG" alt="Rodolfo Celis Pereira" />
+          <img src="{{ about.rodolfo.photo }}" alt="{{ about.rodolfo.photo_alt }}" />
         </div>
         <div class="bio-modal-content">
-          <h2 id="bioRodolfoName">Rodolfo Celis Pereira</h2>
-          <p class="bio-modal-title">Co-Founder, Vanguard Health Group</p>
+          <h2 id="bioRodolfoName">{{ about.rodolfo.bio_name }}</h2>
+          <p class="bio-modal-title">{{ about.rodolfo.bio_title }}</p>
           <div class="bio-modal-body">
-            <p>Rodolfo Celis is an experienced healthcare professional with over 15 years of experience across residential aged care, acute care, and community services. He has developed a well-rounded career combining clinical practice, case management, and service coordination, with a strong focus on improving outcomes and quality of life for individuals receiving care.</p>
-            <p>Rodolfo has extensive experience working in residential aged care settings, where he provided comprehensive nursing care to older adults with complex health conditions. In this environment, he supported residents with clinical care, medication management, and daily living needs, while ensuring dignity, safety, and person-centred care were maintained at all times.</p>
-            <p>He also contributed to acute healthcare services as part of the nursing bank at Royal Melbourne Hospital, gaining valuable experience in fast-paced clinical environments and strengthening his clinical decision-making and adaptability.</p>
-            <p>Over the years, Rodolfo transitioned into case management within the aged care sector, supporting clients under the Support at Home and My Aged Care programs. In this role, he has been responsible for coordinating services, developing personalised care plans, managing budgets, and ensuring clients receive appropriate supports to maintain their independence and wellbeing at home. His work involves families, healthcare providers, and allied health professionals, while advocating for client needs and navigating complex care systems. Rodolfo is committed to empowering clients to achieve their goals, promoting dignity, choice, and person-centred care.</p>
-            <p>In addition to his work in aged care, Rodolfo has also been actively involved in the disability sector, providing support to individuals within the community and facilitating meaningful engagement in daily activities. His approach is centred on inclusion, respect, and enhancing each individual's ability to participate fully in their community.</p>
-            <p>Passionate about making a positive difference in people's lives, Rodolfo continues to demonstrate a strong commitment to high-quality care, professional integrity, and continuous improvement across both aged care and disability services.</p>
+            {% for item in about.rodolfo.bio %}
+            <p>{{ item }}</p>
+            {% endfor %}
           </div>
         </div>
       </div>
@@ -252,19 +237,15 @@
       <button class="bio-modal-close" aria-label="Close">&times;</button>
       <div class="bio-modal-inner">
         <div class="bio-modal-photo">
-          <img src="brand_assets/Michelle.JPG" alt="Michele Cruz Bucoy" />
+          <img src="{{ about.michele.photo }}" alt="{{ about.michele.photo_alt }}" />
         </div>
         <div class="bio-modal-content">
-          <h2 id="bioMicheleName">Michele Myla Cruz Bucoy, RN</h2>
-          <p class="bio-modal-title">Clinical Lead, Director &amp; Co-Founder, Vanguard Health Group</p>
+          <h2 id="bioMicheleName">{{ about.michele.bio_name }}</h2>
+          <p class="bio-modal-title">{{ about.michele.bio_title }}</p>
           <div class="bio-modal-body">
-            <p>Michele is a highly experienced Registered Nurse and Clinical Leader with over 28 years of expertise across Haematology/Oncology, Clinical Research, and community-based services. She brings a strong track record in clinical governance, service development, and leading high-performing care teams across complex healthcare environments.</p>
-            <p>Her clinical background includes advanced practice and care in Stem Cell Transplantation (BMT), Apheresis in Haematology/Oncology Ward, with previous leadership role as a Haematology Nurse Consultant at Monash Health leading the care of blood cancer patients. Michele has contributed to major Australian healthcare institutions, including The Alfred and Peter MacCallum Cancer Centre, where she played a key role in delivering specialised and evidence-based care.</p>
-            <p>Since 2021, Michele has been working as a Clinical Lead in the Aged Care and Disability sectors, where she provides strategic oversight, clinical consultancy, and operational leadership to support safe, person-centred care in the community. She works closely with multidisciplinary teams, clients, and families to ensure individuals remain safe, functional, and independent in their homes while navigating complex healthcare and support systems.</p>
-            <p>Through her leadership in the sector, Michele identified a critical gap in accountability, workforce capability, and consistency in care delivery for vulnerable populations. Michele and her long-time colleague, Rodolfo founded Vanguard Health Group, a service-driven organisation committed to raising the standard of care across aged care, disability, and healthcare settings.</p>
-            <p>Under Michele's leadership, Vanguard Health Group is focused on delivering high-quality, person-centred care in homes, facilities, and hospitals; addressing workforce shortages by providing skilled, reliable nurses and carers; leading with integrity, accountability, and clinical excellence; supporting clients to access appropriate funding and navigate complex care systems; and collaborating with medical and allied health professionals to optimise outcomes.</p>
-            <p>Michele's vision is to build a workforce that leads by example, delivering genuine, compassionate, and professional care while improving outcomes for vulnerable individuals and supporting the broader healthcare system.</p>
-            <p>With a strong focus on advocacy, innovation, and continuous improvement, Michele continues to position Vanguard Health Group as a trusted partner in delivering safe, effective, and high-quality care across the community.</p>
+            {% for item in about.michele.bio %}
+            <p>{{ item }}</p>
+            {% endfor %}
           </div>
         </div>
       </div>

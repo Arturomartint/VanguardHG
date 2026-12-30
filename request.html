@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Request a healthcare service from Vanguard Health Group. We will respond within one business day." />
-  <title>Request a Service | Vanguard Health Group</title>
+  <meta name="description" content="{{ request.seo.description }}" />
+  <title>{{ request.seo.title }}</title>
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="brand_assets/Favicon.svg" />
   <link rel="apple-touch-icon" href="brand_assets/Apple touch.svg" />
@@ -15,8 +15,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vanguard Health Group" />
   <meta property="og:url" content="https://www.vanguardhealthgroup.com.au/request.html" />
-  <meta property="og:title" content="Request a Service | Vanguard Health Group" />
-  <meta property="og:description" content="Request a healthcare service from Vanguard Health Group. We will respond within one business day." />
+  <meta property="og:title" content="{{ request.seo.title }}" />
+  <meta property="og:description" content="{{ request.seo.description }}" />
   <meta property="og:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:secure_url" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -24,8 +24,8 @@
   <meta property="og:image:height" content="628" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Request a Service | Vanguard Health Group" />
-  <meta name="twitter:description" content="Request a healthcare service from Vanguard Health Group. We will respond within one business day." />
+  <meta name="twitter:title" content="{{ request.seo.title }}" />
+  <meta name="twitter:description" content="{{ request.seo.description }}" />
   <meta name="twitter:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -78,9 +78,9 @@
 
     <!-- ========== PAGE HERO ========== -->
   <div id="site-page-hero"
-    data-crumb="Request a Service"
-    data-title="Request a Service"
-    data-subtitle="Use our simple form to get started. Our team will review your request and contact you within one business day."
+    data-crumb="{{ request.hero.breadcrumb }}"
+    data-title="{{ request.hero.title }}"
+    data-subtitle="{{ request.hero.subtitle }}"
   ></div>
   <script src="js/page-hero.js"></script>
     </div>
@@ -92,20 +92,20 @@
 
           <!-- Info panel -->
           <div class="request-info">
-            <span class="section-label">How It Works</span>
-            <h2 id="request-heading" class="section-heading">Simple. Fast. Reliable.</h2>
-            <p class="section-text">Fill in the form with your details and service requirements. Our team will review your request and get in touch promptly to discuss the best solution for your needs.</p>
+            <span class="section-label">{{ request.info.label }}</span>
+            <h2 id="request-heading" class="section-heading">{{ request.info.heading }}</h2>
+            <p class="section-text">{{ request.info.text }}</p>
 
             <img
-              src="brand_assets/RequestaService_Simple fast reliable.JPG"
-              alt="Vanguard Health Group service request"
+              src="{{ request.info.image }}"
+              alt="{{ request.info.image_alt }}"
               class="split-img split-img--medium"
               style="margin-bottom:1.5rem;"
             />
 
             <div class="request-note">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-              <p>A Vanguard Health Group representative will contact you within <strong>one business day</strong> to discuss your needs and next steps.</p>
+              <p>{{ request.info.note | bold | safe }}</p>
             </div>
 
             <!-- Steps -->
@@ -113,22 +113,22 @@
               <div style="display:flex;gap:1rem;align-items:flex-start;">
                 <div style="flex-shrink:0;width:2rem;height:2rem;background:var(--green-main);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.8rem;font-weight:800;">1</div>
                 <div>
-                  <strong style="font-size:.9rem;color:var(--gray-900);display:block;margin-bottom:.2rem;">Submit your request</strong>
-                  <span style="font-size:.84rem;color:var(--text-muted);">Fill in the form with your contact details and service requirements.</span>
+                  <strong style="font-size:.9rem;color:var(--gray-900);display:block;margin-bottom:.2rem;">{{ request.steps.step1.title }}</strong>
+                  <span style="font-size:.84rem;color:var(--text-muted);">{{ request.steps.step1.text }}</span>
                 </div>
               </div>
               <div style="display:flex;gap:1rem;align-items:flex-start;">
                 <div style="flex-shrink:0;width:2rem;height:2rem;background:var(--green-main);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.8rem;font-weight:800;">2</div>
                 <div>
-                  <strong style="font-size:.9rem;color:var(--gray-900);display:block;margin-bottom:.2rem;">We review your request</strong>
-                  <span style="font-size:.84rem;color:var(--text-muted);">Our team reviews your request and identifies the best professionals for your needs.</span>
+                  <strong style="font-size:.9rem;color:var(--gray-900);display:block;margin-bottom:.2rem;">{{ request.steps.step2.title }}</strong>
+                  <span style="font-size:.84rem;color:var(--text-muted);">{{ request.steps.step2.text }}</span>
                 </div>
               </div>
               <div style="display:flex;gap:1rem;align-items:flex-start;">
                 <div style="flex-shrink:0;width:2rem;height:2rem;background:var(--green-main);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-size:.8rem;font-weight:800;">3</div>
                 <div>
-                  <strong style="font-size:.9rem;color:var(--gray-900);display:block;margin-bottom:.2rem;">We get in touch</strong>
-                  <span style="font-size:.84rem;color:var(--text-muted);">Within one business day, a Vanguard representative will contact you to discuss next steps.</span>
+                  <strong style="font-size:.9rem;color:var(--gray-900);display:block;margin-bottom:.2rem;">{{ request.steps.step3.title }}</strong>
+                  <span style="font-size:.84rem;color:var(--text-muted);">{{ request.steps.step3.text }}</span>
                 </div>
               </div>
             </div>

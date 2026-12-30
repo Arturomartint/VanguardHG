@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vanguard Health Group delivers high-quality, flexible workforce solutions across healthcare and community support in Australia." />
-  <title>Vanguard Health Group | Reliable Care. Trusted Professionals.</title>
+  <meta name="description" content="{{ home.seo.description }}" />
+  <title>{{ home.seo.title }}</title>
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="brand_assets/Favicon.svg" />
   <link rel="apple-touch-icon" href="brand_assets/Apple touch.svg" />
@@ -15,8 +15,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vanguard Health Group" />
   <meta property="og:url" content="https://www.vanguardhealthgroup.com.au/" />
-  <meta property="og:title" content="Vanguard Health Group | Reliable Care. Trusted Professionals." />
-  <meta property="og:description" content="Vanguard Health Group delivers high-quality, flexible workforce solutions across healthcare and community support in Australia." />
+  <meta property="og:title" content="{{ home.seo.title }}" />
+  <meta property="og:description" content="{{ home.seo.description }}" />
   <meta property="og:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:secure_url" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -24,8 +24,8 @@
   <meta property="og:image:height" content="628" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Vanguard Health Group | Reliable Care. Trusted Professionals." />
-  <meta name="twitter:description" content="Vanguard Health Group delivers high-quality, flexible workforce solutions across healthcare and community support in Australia." />
+  <meta name="twitter:title" content="{{ home.seo.title }}" />
+  <meta name="twitter:description" content="{{ home.seo.description }}" />
   <meta name="twitter:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -91,12 +91,12 @@
           />
           <!-- Main heading -->
           <h1 class="hero-retro-heading">
-            Reliable Care.
-            <span class="hero-retro-heading-gradient">Trusted Professionals.</span>
+            {{ home.hero.heading_line1 }}
+            <span class="hero-retro-heading-gradient">{{ home.hero.heading_line2 }}</span>
           </h1>
           <!-- Description -->
           <p class="hero-retro-desc">
-            Vanguard Health Group connects skilled and qualified healthcare professionals with organisations and individuals to deliver essential services across Australia.
+            {{ home.hero.text }}
           </p>
           <!-- CTA with spinning border -->
           <div class="hero-retro-actions">
@@ -120,8 +120,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
           <div class="stat-text">
-            <strong>Nursing Services</strong>
-            <span>Registered &amp; Enrolled Nurses</span>
+            <strong>{{ home.highlights.nursing.title }}</strong>
+            <span>{{ home.highlights.nursing.text }}</span>
           </div>
         </div>
         <div class="stat-divider" aria-hidden="true"></div>
@@ -130,8 +130,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
           </div>
           <div class="stat-text">
-            <strong>Multiple Care Settings</strong>
-            <span>Hospital, Aged Care, NDIS, Community</span>
+            <strong>{{ home.highlights.settings.title }}</strong>
+            <span>{{ home.highlights.settings.text }}</span>
           </div>
         </div>
         <div class="stat-divider" aria-hidden="true"></div>
@@ -140,8 +140,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
           </div>
           <div class="stat-text">
-            <strong>Fully Compliant</strong>
-            <span>Australian legislative &amp; industry standards</span>
+            <strong>{{ home.highlights.compliant.title }}</strong>
+            <span>{{ home.highlights.compliant.text }}</span>
           </div>
         </div>
         <div class="stat-divider" aria-hidden="true"></div>
@@ -150,8 +150,8 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
           <div class="stat-text">
-            <strong>1 Business Day</strong>
-            <span>Response to all service requests</span>
+            <strong>{{ home.highlights.response.title }}</strong>
+            <span>{{ home.highlights.response.text }}</span>
           </div>
         </div>
       </div>
@@ -161,20 +161,17 @@
     <section class="section" aria-labelledby="home-about-heading">
       <div class="container split-layout">
         <div class="split-content">
-          <span class="section-label">About Vanguard</span>
-          <h2 id="home-about-heading" class="section-heading">Healthcare workforce solutions you can depend on</h2>
-          <p class="section-text">
-            Vanguard Health Group delivers high-quality, flexible workforce solutions across healthcare and community support. We connect skilled and qualified professionals with organisations and individuals to deliver essential care services across Australia.
-          </p>
-          <p class="section-text">
-            Our approach is grounded in high professional standards, compliance with regulatory requirements, and a commitment to safe, effective, and person-focused care.
-          </p>
+          <span class="section-label">{{ home.about.label }}</span>
+          <h2 id="home-about-heading" class="section-heading">{{ home.about.heading }}</h2>
+          {% for item in home.about.paragraphs %}
+          <p class="section-text">{{ item }}</p>
+          {% endfor %}
           <a href="about.html" class="btn btn-primary">Learn About Us</a>
         </div>
         <div class="split-visual">
           <img
-            src="brand_assets/Our services.webp"
-            alt="Healthcare workforce professionals"
+            src="{{ home.about.image }}"
+            alt="{{ home.about.image_alt }}"
             class="split-img"
           />
         </div>
@@ -183,36 +180,36 @@
 
     <!-- ========== OUR COMMITMENT ========== -->
     <div id="site-commitment"
-    data-label="Our Promise"
-    data-heading="Our Commitment"
+    data-label="{{ home.commitment.label }}"
+    data-heading="{{ home.commitment.heading }}"
   >
     <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Safety.svg" alt="" class="icon-img" />
             </div>
-            <h3>Safe &amp; Ethical Services</h3>
-            <p>Delivering safe, ethical, and high-quality services that place people at the centre of everything we do.</p>
+            <h3>{{ home.commitment.safe.title }}</h3>
+            <p>{{ home.commitment.safe.text }}</p>
           </div>
           <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Governance.svg" alt="" class="icon-img" />
             </div>
-            <h3>Strong Governance</h3>
-            <p>Operating under a robust compliance framework that meets Australian legislative requirements and industry standards.</p>
+            <h3>{{ home.commitment.governance.title }}</h3>
+            <p>{{ home.commitment.governance.text }}</p>
           </div>
           <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Workforce.svg" alt="" class="icon-img" />
             </div>
-            <h3>Supported Workforce</h3>
-            <p>Our workforce is carefully screened, trained, and supported to deliver services with professionalism and integrity.</p>
+            <h3>{{ home.commitment.workforce.title }}</h3>
+            <p>{{ home.commitment.workforce.text }}</p>
           </div>
           <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Continous learning.svg" alt="" class="icon-img" />
             </div>
-            <h3>Continuous Improvement</h3>
-            <p>A culture of transparency and open communication with clients, families, and partners, with a commitment to continuous improvement.</p>
+            <h3>{{ home.commitment.improvement.title }}</h3>
+            <p>{{ home.commitment.improvement.text }}</p>
   </div>
   <script src="js/commitment.js"></script>
 
@@ -220,17 +217,17 @@
     <section class="section" aria-labelledby="home-services-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-label">What We Offer</span>
-          <h2 id="home-services-heading" class="section-heading">Our Services</h2>
-          <p class="section-intro">Flexible, high-quality workforce solutions tailored to the care settings and organisations we serve.</p>
+          <span class="section-label">{{ home.services.label }}</span>
+          <h2 id="home-services-heading" class="section-heading">{{ home.services.heading }}</h2>
+          <p class="section-intro">{{ home.services.intro }}</p>
         </div>
         <div class="services-preview-grid">
           <div class="preview-card">
             <div class="preview-card-icon" aria-hidden="true">
               <img src="Icons/Nurse.svg" alt="" class="icon-img" />
             </div>
-            <h3>Nursing Services</h3>
-            <p>Qualified RNs, ENs, and Clinical Specialist Nurses across acute care, aged care, disability, and community health settings.</p>
+            <h3>{{ home.services.nursing.title }}</h3>
+            <p>{{ home.services.nursing.text }}</p>
             <a href="services.html" class="preview-card-link">
               Explore Nursing
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -240,8 +237,8 @@
             <div class="preview-card-icon" aria-hidden="true">
               <img src="Icons/Age care.svg" alt="" class="icon-img" />
             </div>
-            <h3>Aged Care &amp; Disability Support</h3>
-            <p>Trained support workers helping individuals live safely, independently, and with dignity in residential and community settings.</p>
+            <h3>{{ home.services.support.title }}</h3>
+            <p>{{ home.services.support.text }}</p>
             <a href="services.html" class="preview-card-link">
               Explore Support
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -253,7 +250,7 @@
         </div>
       </div>
     </section>
-  <div id="site-cta"></div>
+  <div id="site-cta" data-heading="{{ shared.cta.heading }}" data-text="{{ shared.cta.text }}"></div>
   <script src="js/cta.js"></script>
 
 

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Vanguard Health Group offers nursing services and aged care and disability support across Australia." />
-  <title>Our Services | Vanguard Health Group</title>
+  <meta name="description" content="{{ services.seo.description }}" />
+  <title>{{ services.seo.title }}</title>
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="brand_assets/Favicon.svg" />
   <link rel="apple-touch-icon" href="brand_assets/Apple touch.svg" />
@@ -15,8 +15,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Vanguard Health Group" />
   <meta property="og:url" content="https://www.vanguardhealthgroup.com.au/services.html" />
-  <meta property="og:title" content="Our Services | Vanguard Health Group" />
-  <meta property="og:description" content="Vanguard Health Group offers nursing services and aged care and disability support across Australia." />
+  <meta property="og:title" content="{{ services.seo.title }}" />
+  <meta property="og:description" content="{{ services.seo.description }}" />
   <meta property="og:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:secure_url" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -24,8 +24,8 @@
   <meta property="og:image:height" content="628" />
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Our Services | Vanguard Health Group" />
-  <meta name="twitter:description" content="Vanguard Health Group offers nursing services and aged care and disability support across Australia." />
+  <meta name="twitter:title" content="{{ services.seo.title }}" />
+  <meta name="twitter:description" content="{{ services.seo.description }}" />
   <meta name="twitter:image" content="https://vanguard-hg.vercel.app/brand_assets/og-Image.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -104,9 +104,9 @@
 
     <!-- ========== PAGE HERO ========== -->
   <div id="site-page-hero"
-    data-crumb="Our Services"
-    data-title="Our Services"
-    data-subtitle="Flexible, high-quality workforce solutions across nursing and support work, tailored to the needs of every care setting."
+    data-crumb="{{ services.hero.breadcrumb }}"
+    data-title="{{ services.hero.title }}"
+    data-subtitle="{{ services.hero.subtitle }}"
   ></div>
   <script src="js/page-hero.js"></script>
     </div>
@@ -115,10 +115,11 @@
     <section class="section" aria-labelledby="services-heading">
       <div class="container split-layout">
         <div class="split-content">
-          <span class="section-label">What We Offer</span>
-          <h2 id="services-heading" class="section-heading">Healthcare professionals, placed where they are needed most</h2>
-          <p class="section-text">Vanguard Health Group is a healthcare labour hire agency. We supply qualified nursing and support professionals to aged care providers, disability organisations, hospitals, and community health services across Australia.</p>
-          <p class="section-text">We manage screening, compliance, and workforce coordination end to end, so your organisation can focus on delivering quality care without the overhead of direct recruitment.</p>
+          <span class="section-label">{{ services.intro.label }}</span>
+          <h2 id="services-heading" class="section-heading">{{ services.intro.heading }}</h2>
+          {% for item in services.intro.paragraphs %}
+          <p class="section-text">{{ item }}</p>
+          {% endfor %}
 
           <div style="display:flex;flex-direction:column;gap:1.5rem;margin-top:1.75rem;">
             <div style="display:flex;gap:1rem;align-items:flex-start;">
@@ -126,8 +127,8 @@
                 <img src="Icons/Nurse.svg" alt="" class="icon-img" />
               </div>
               <div>
-                <strong style="display:block;font-size:1rem;color:var(--gray-900);margin-bottom:.35rem;">Nursing</strong>
-                <p style="margin:0;font-size:.9rem;color:var(--text-muted);">Registered Nurses (RNs), Enrolled Nurses (ENs), and Clinical Specialist Nurses across acute care, aged care, disability services, and community health.</p>
+                <strong style="display:block;font-size:1rem;color:var(--gray-900);margin-bottom:.35rem;">{{ services.nursing.title }}</strong>
+                <p style="margin:0;font-size:.9rem;color:var(--text-muted);">{{ services.nursing.text }}</p>
               </div>
             </div>
             <div style="display:flex;gap:1rem;align-items:flex-start;">
@@ -135,8 +136,8 @@
                 <img src="Icons/Age care.svg" alt="" class="icon-img" />
               </div>
               <div>
-                <strong style="display:block;font-size:1rem;color:var(--gray-900);margin-bottom:.35rem;">Aged Care &amp; Disability Support</strong>
-                <p style="margin:0;font-size:.9rem;color:var(--text-muted);">Support workers for personal care, residential aged care facilities, and NDIS and community settings.</p>
+                <strong style="display:block;font-size:1rem;color:var(--gray-900);margin-bottom:.35rem;">{{ services.support.title }}</strong>
+                <p style="margin:0;font-size:.9rem;color:var(--text-muted);">{{ services.support.text }}</p>
               </div>
             </div>
           </div>
@@ -146,46 +147,46 @@
           </div>
         </div>
         <div class="split-visual">
-          <img src="brand_assets/Our services_Nursing.JPG" alt="Nursing professional at work" class="split-img" />
+          <img src="{{ services.intro.image }}" alt="{{ services.intro.image_alt }}" class="split-img" />
         </div>
       </div>
     </section>
 
     <!-- ========== COMMITMENT (brief) ========== -->
     <div id="site-commitment"
-    data-label="Our Standards"
-    data-heading="Every professional we place is held to the highest standard"
+    data-label="{{ services.standards.label }}"
+    data-heading="{{ services.standards.heading }}"
   >
     <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Verified.svg" alt="" class="icon-img" />
             </div>
-            <h3>Carefully Screened</h3>
-            <p>All professionals undergo thorough background checks, reference verification, and credential validation before placement.</p>
+            <h3>{{ services.standards.screened.title }}</h3>
+            <p>{{ services.standards.screened.text }}</p>
           </div>
           <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Regulatory.svg" alt="" class="icon-img" />
             </div>
-            <h3>Regulatory Compliant</h3>
-            <p>We ensure full compliance with Australian legislative requirements, AHPRA registration, and industry standards.</p>
+            <h3>{{ services.standards.compliant.title }}</h3>
+            <p>{{ services.standards.compliant.text }}</p>
           </div>
           <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Course.svg" alt="" class="icon-img" />
             </div>
-            <h3>Continuously Supported</h3>
-            <p>Ongoing supervision, professional development, and a culture of safety and accountability across all placements.</p>
+            <h3>{{ services.standards.supported.title }}</h3>
+            <p>{{ services.standards.supported.text }}</p>
           </div>
           <div class="commitment-card">
             <div class="commitment-icon" aria-hidden="true">
               <img src="Icons/Person centred.svg" alt="" class="icon-img" />
             </div>
-            <h3>Person-Centred Care</h3>
-            <p>Client safety, dignity, and wellbeing are fundamental to how we match professionals with care settings.</p>
+            <h3>{{ services.standards.person.title }}</h3>
+            <p>{{ services.standards.person.text }}</p>
   </div>
   <script src="js/commitment.js"></script>
-  <div id="site-cta"></div>
+  <div id="site-cta" data-heading="{{ shared.cta.heading }}" data-text="{{ shared.cta.text }}"></div>
   <script src="js/cta.js"></script>
 
 

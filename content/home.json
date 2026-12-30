@@ -1,0 +1,72 @@
+{
+  "seo": {
+    "title": "Vanguard Health Group | Reliable Care. Trusted Professionals.",
+    "description": "Vanguard Health Group delivers high-quality, flexible workforce solutions across healthcare and community support in Australia."
+  },
+  "hero": {
+    "heading_line1": "Reliable Care.",
+    "heading_line2": "Trusted Professionals.",
+    "text": "Vanguard Health Group connects skilled and qualified healthcare professionals with organisations and individuals to deliver essential services across Australia."
+  },
+  "highlights": {
+    "nursing": {
+      "title": "Nursing Services",
+      "text": "Registered & Enrolled Nurses"
+    },
+    "settings": {
+      "title": "Multiple Care Settings",
+      "text": "Hospital, Aged Care, NDIS, Community"
+    },
+    "compliant": {
+      "title": "Fully Compliant",
+      "text": "Australian legislative & industry standards"
+    },
+    "response": {
+      "title": "1 Business Day",
+      "text": "Response to all service requests"
+    }
+  },
+  "about": {
+    "paragraphs": [
+      "Vanguard Health Group delivers high-quality, flexible workforce solutions across healthcare and community support. We connect skilled and qualified professionals with organisations and individuals to deliver essential care services across Australia.",
+      "Our approach is grounded in high professional standards, compliance with regulatory requirements, and a commitment to safe, effective, and person-focused care."
+    ],
+    "label": "About Vanguard",
+    "heading": "Healthcare workforce solutions you can depend on",
+    "image": "brand_assets/Our services.webp",
+    "image_alt": "Healthcare workforce professionals"
+  },
+  "commitment": {
+    "label": "Our Promise",
+    "heading": "Our Commitment",
+    "safe": {
+      "title": "Safe & Ethical Services",
+      "text": "Delivering safe, ethical, and high-quality services that place people at the centre of everything we do."
+    },
+    "governance": {
+      "title": "Strong Governance",
+      "text": "Operating under a robust compliance framework that meets Australian legislative requirements and industry standards."
+    },
+    "workforce": {
+      "title": "Supported Workforce",
+      "text": "Our workforce is carefully screened, trained, and supported to deliver services with professionalism and integrity."
+    },
+    "improvement": {
+      "title": "Continuous Improvement",
+      "text": "A culture of transparency and open communication with clients, families, and partners, with a commitment to continuous improvement."
+    }
+  },
+  "services": {
+    "label": "What We Offer",
+    "heading": "Our Services",
+    "intro": "Flexible, high-quality workforce solutions tailored to the care settings and organisations we serve.",
+    "nursing": {
+      "title": "Nursing Services",
+      "text": "Qualified RNs, ENs, and Clinical Specialist Nurses across acute care, aged care, disability, and community health settings."
+    },
+    "support": {
+      "title": "Aged Care & Disability Support",
+      "text": "Trained support workers helping individuals live safely, independently, and with dignity in residential and community settings."
+    }
+  }
+}

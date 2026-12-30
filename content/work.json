@@ -1,0 +1,67 @@
+{
+  "seo": {
+    "title": "Work With Us | Vanguard Health Group",
+    "description": "Join Vanguard Health Group. We are always looking for passionate nurses and support workers across Australia."
+  },
+  "hero": {
+    "breadcrumb": "Work With Us",
+    "title": "Work With Us",
+    "subtitle": "Join a team that values your contribution, supports your growth, and is committed to making a real difference in healthcare."
+  },
+  "intro": {
+    "paragraphs": [
+      "At Vanguard Health Group, we believe quality care starts with supported and valued people. We are always looking for passionate, skilled, and reliable professionals who share our commitment to integrity, respect, and high standards of care.",
+      "We offer flexible opportunities across hospital settings, residential facilities, and community services. Our team is supported through clear communication, strong leadership, and a focus on safety, professionalism, and compliance.",
+      "Whether you are a nurse, allied health professional, or a support worker, you will be part of an organisation that values your contribution and supports your ongoing development."
+    ],
+    "label": "Join Our Team",
+    "heading": "Quality care starts with supported and valued people",
+    "image": "brand_assets/WorkwithUs_Qualitycarestarts with supported and valued people.JPG",
+    "image_alt": "Vanguard Health Group supported healthcare professionals"
+  },
+  "benefits": {
+    "label": "Why Join Us",
+    "heading": "Why Join Vanguard Health Group",
+    "intro": "We offer more than just a placement; we offer a workplace that supports your career and wellbeing.",
+    "flexible": {
+      "title": "Flexible Work Opportunities",
+      "text": "Choose from shifts and contracts across hospital, residential, and community settings that fit your lifestyle and availability."
+    },
+    "team": {
+      "title": "Supportive Team Environment",
+      "text": "Strong leadership, clear communication, and a professional culture where every team member is respected and heard."
+    },
+    "governance": {
+      "title": "Strong Governance & Compliance",
+      "text": "Work within a safety-first culture that maintains robust standards, protects workers, and upholds professional accountability."
+    },
+    "learning": {
+      "title": "Ongoing Learning & Development",
+      "text": "Access to professional development opportunities and support to grow your skills and advance your healthcare career."
+    },
+    "meaningful": {
+      "title": "Meaningful Work",
+      "text": "Be part of a mission-driven organisation making a genuine positive impact on clients, families, and communities across Australia."
+    },
+    "pay": {
+      "title": "Competitive & Timely Pay",
+      "text": "Transparent, competitive pay rates across all roles, paid promptly and in line with industry standards."
+    }
+  },
+  "roles": {
+    "list": [
+      "Registered Nurses (RNs) & Enrolled Nurses (ENs)",
+      "Clinical Specialist Nurses",
+      "Support Workers & Aged Care Workers"
+    ],
+    "label": "Roles",
+    "heading": "We are looking for professionals like you",
+    "text": "We welcome applications from experienced healthcare professionals across all disciplines. Our team will assess your background and connect you with opportunities that match your skills and preferences.",
+    "image": "brand_assets/WorkwithUs_Roles.JPG",
+    "image_alt": "Healthcare professionals joining Vanguard Health Group"
+  },
+  "apply": {
+    "heading": "Apply Now",
+    "text": "Submit your details and resume. Our team will be in touch to discuss opportunities that align with your experience and availability."
+  }
+}

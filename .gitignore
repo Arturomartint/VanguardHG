@@ -3,3 +3,7 @@
 .claude/
 .env
 *.pdf
+
+# Eleventy build
+node_modules/
+_site/
