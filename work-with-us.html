@@ -161,6 +161,7 @@
             <h3>{{ work.benefits.pay.title }}</h3>
             <p>{{ work.benefits.pay.text }}</p>
   </div>
+  </div>
   <script src="js/commitment.js"></script>
 
     <!-- ========== APPLY ========== -->
@@ -229,23 +230,13 @@
                   </select>
                 </div>
               </div>
-              <div class="form-group">
-                <label for="applyResume">Attach Resume</label>
-                <div class="file-input-wrap">
-                  <input type="file" id="applyResume" name="applyResume" accept=".pdf,.doc,.docx" />
-                  <label for="applyResume" class="file-label">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-                    <span id="fileLabel">Upload your resume (PDF, DOC, DOCX)</span>
-                  </label>
-                </div>
-              </div>
               <button type="submit" class="btn btn-primary btn--full">
                 Submit Application
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
               <div class="form-success" id="applySuccess" aria-live="polite" hidden>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                <p>Thank you for applying! We will be in touch shortly.</p>
+                <p>Thank you for applying! To complete your application, please email your resume to <a href="mailto:info@vanguardhealthgroup.com.au?subject=Resume%20for%20job%20application" class="form-link">info@vanguardhealthgroup.com.au</a>.</p>
               </div>
             </form>
           </div>

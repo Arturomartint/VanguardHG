@@ -147,11 +147,9 @@
         const json = await res.json();
         if (json.success) {
           applyForm.reset();
-          const fl = document.getElementById('fileLabel');
-          if (fl) fl.textContent = 'Upload your resume (PDF, DOC, DOCX)';
+          // Stays visible (no auto-hide): it holds the email address for sending the resume.
           applySuccess.hidden = false;
           applySuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          setTimeout(() => { applySuccess.hidden = true; }, 7000);
         } else {
           alert('Something went wrong. Please email us at info@vanguardhealthgroup.com.au');
         }
@@ -161,18 +159,6 @@
         btn.disabled = false;
         btn.innerHTML = orig;
       }
-    });
-  }
-
-  /* ── File input label ────────────────────────────────────── */
-  const resumeInput = document.getElementById('applyResume');
-  const fileLabel   = document.getElementById('fileLabel');
-
-  if (resumeInput && fileLabel) {
-    resumeInput.addEventListener('change', function () {
-      fileLabel.textContent = this.files[0]
-        ? this.files[0].name
-        : 'Upload your resume (PDF, DOC, DOCX)';
     });
   }
 
