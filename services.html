@@ -114,28 +114,28 @@
           <p class="section-text">{{ item }}</p>
           {% endfor %}
 
-          <div style="display:flex;flex-direction:column;gap:1.5rem;margin-top:1.75rem;">
-            <div style="display:flex;gap:1rem;align-items:flex-start;">
-              <div class="service-icon" aria-hidden="true" style="flex-shrink:0;">
+          <div class="offer-list">
+            <div class="media-row">
+              <div class="service-icon no-shrink" aria-hidden="true">
                 <img src="Icons/Nurse.svg" alt="" class="icon-img" />
               </div>
               <div>
-                <strong style="display:block;font-size:1rem;color:var(--gray-900);margin-bottom:.35rem;">{{ services.nursing.title }}</strong>
-                <p style="margin:0;font-size:.9rem;color:var(--text-muted);">{{ services.nursing.text }}</p>
+                <strong class="offer-title">{{ services.nursing.title }}</strong>
+                <p class="offer-text">{{ services.nursing.text }}</p>
               </div>
             </div>
-            <div style="display:flex;gap:1rem;align-items:flex-start;">
-              <div class="service-icon" aria-hidden="true" style="flex-shrink:0;">
+            <div class="media-row">
+              <div class="service-icon no-shrink" aria-hidden="true">
                 <img src="Icons/Age care.svg" alt="" class="icon-img" />
               </div>
               <div>
-                <strong style="display:block;font-size:1rem;color:var(--gray-900);margin-bottom:.35rem;">{{ services.support.title }}</strong>
-                <p style="margin:0;font-size:.9rem;color:var(--text-muted);">{{ services.support.text }}</p>
+                <strong class="offer-title">{{ services.support.title }}</strong>
+                <p class="offer-text">{{ services.support.text }}</p>
               </div>
             </div>
           </div>
 
-          <div style="margin-top:2rem;">
+          <div class="offer-actions">
             <a href="request.html" class="btn btn-secondary">Request a Professional</a>
           </div>
         </div>

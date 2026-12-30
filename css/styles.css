@@ -1909,3 +1909,21 @@ input, select, textarea { font-family: inherit; }
 
 /* Intro text on dark green sections (was an inline style in js/commitment.js) */
 .section-intro.section-intro--on-dark { color: rgba(255, 255, 255, .75); }
+
+/* ── Page-specific layout (moved from inline style="" attributes) ── */
+.industries-section.section--muted { background:var(--gray-50); }
+.offer-list { display:flex; flex-direction:column; gap:1.5rem; margin-top:1.75rem; }
+.media-row { display:flex; gap:1rem; align-items:flex-start; }
+.no-shrink { flex-shrink:0; }
+.offer-title { display:block; font-size:1rem; color:var(--gray-900); margin-bottom:.35rem; }
+.offer-text { margin:0; font-size:.9rem; color:var(--text-muted); }
+.offer-actions { margin-top:2rem; }
+.roles-list { display:flex; flex-direction:column; gap:.625rem; margin-top:.5rem; }
+.roles-item { display:flex; align-items:center; gap:.625rem; font-size:.9rem; color:var(--text-light); }
+.roles-dot { width:6px; height:6px; background:var(--green-main); border-radius:50%; flex-shrink:0; }
+.benefits-card-intro { font-size:.875rem; color:var(--text-light); margin-bottom:1.5rem; line-height:1.6; }
+.request-img { margin-bottom:1.5rem; }
+.request-steps { margin-top:2rem; display:flex; flex-direction:column; gap:1.25rem; }
+.step-number { flex-shrink:0; width:2rem; height:2rem; background:var(--green-main); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:.8rem; font-weight:800; }
+.step-title { font-size:.9rem; color:var(--gray-900); display:block; margin-bottom:.2rem; }
+.step-text { font-size:.84rem; color:var(--text-muted); }

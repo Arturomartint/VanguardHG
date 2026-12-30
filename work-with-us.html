@@ -168,10 +168,10 @@
               class="split-img split-img--medium"
             />
 
-            <ul style="display:flex;flex-direction:column;gap:.625rem;margin-top:.5rem;">
+            <ul class="roles-list">
               {% for item in work.roles.list %}
-              <li style="display:flex;align-items:center;gap:.625rem;font-size:.9rem;color:var(--text-light);">
-                <span style="width:6px;height:6px;background:var(--green-main);border-radius:50%;flex-shrink:0;"></span>
+              <li class="roles-item">
+                <span class="roles-dot"></span>
                 {{ item }}
               </li>
               {% endfor %}
@@ -181,7 +181,7 @@
           <!-- Right: application form -->
           <div class="benefits-card">
             <h3>{{ work.apply.heading }}</h3>
-            <p style="font-size:.875rem;color:var(--text-light);margin-bottom:1.5rem;line-height:1.6;">
+            <p class="benefits-card-intro">
               {{ work.apply.text }}
             </p>
 
