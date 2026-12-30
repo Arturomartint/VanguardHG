@@ -1392,3 +1392,15 @@ content:
       label: Text
       type: text
       required: true
+- name: forms
+  label: 'Website settings: contact forms'
+  type: file
+  path: content/forms.json
+  fields:
+  - name: web3forms_key
+    label: Web3Forms access key
+    type: string
+    description: The key Web3Forms emailed to the inbox that receives enquiries (looks like 1a2b3c4d-....). Both forms send to that inbox. Leave empty to show visitors the email and phone instead.
+    pattern:
+      regex: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})?$
+      message: Paste the whole key, exactly as it appears in the Web3Forms email.

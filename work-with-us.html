@@ -186,35 +186,36 @@
             </p>
 
             <form class="apply-form" id="applyForm" novalidate>
-              <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY" />
+              <input type="hidden" name="access_key" value="{{ forms.web3forms_key }}" />
+              <input type="hidden" name="from_name" value="Vanguard Health Group website" />
               <input type="hidden" name="subject" value="New Job Application: Vanguard Health Group" />
               <input type="hidden" name="redirect" value="false" />
               <input type="checkbox" name="botcheck" class="form-botcheck" tabindex="-1" aria-hidden="true" />
               <div class="form-row">
                 <div class="form-group">
                   <label for="applyName">Full Name <span aria-hidden="true">*</span></label>
-                  <input type="text" id="applyName" name="applyName" required autocomplete="name" placeholder="Your full name" />
+                  <input type="text" id="applyName" name="name" required autocomplete="name" placeholder="Your full name" />
                 </div>
                 <div class="form-group">
                   <label for="applyEmail">Email Address <span aria-hidden="true">*</span></label>
-                  <input type="email" id="applyEmail" name="applyEmail" required autocomplete="email" placeholder="your@email.com" />
+                  <input type="email" id="applyEmail" name="email" required autocomplete="email" placeholder="your@email.com" />
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
                   <label for="applyPhone">Phone Number <span aria-hidden="true">*</span></label>
-                  <input type="tel" id="applyPhone" name="applyPhone" required autocomplete="tel" placeholder="+61 4xx xxx xxx" />
+                  <input type="tel" id="applyPhone" name="Phone" required autocomplete="tel" placeholder="+61 4xx xxx xxx" />
                 </div>
                 <div class="form-group">
                   <label for="applyRole">Role / Profession <span aria-hidden="true">*</span></label>
-                  <select id="applyRole" name="applyRole" required>
+                  <select id="applyRole" name="Role" required>
                     <option value="" disabled selected>Select your role</option>
-                    <option value="rn">Registered Nurse (RN)</option>
-                    <option value="en">Enrolled Nurse (EN)</option>
-                    <option value="clinical-specialist">Clinical Specialist Nurse</option>
-                    <option value="support-worker">Support Worker / Aged Care</option>
+                    <option value="Registered Nurse (RN)">Registered Nurse (RN)</option>
+                    <option value="Enrolled Nurse (EN)">Enrolled Nurse (EN)</option>
+                    <option value="Clinical Specialist Nurse">Clinical Specialist Nurse</option>
+                    <option value="Support Worker / Aged Care">Support Worker / Aged Care</option>
 
-                    <option value="other">Other</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
               </div>
@@ -222,6 +223,10 @@
                 Submit Application
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
+              <div class="form-error" id="applyError" role="alert" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <p>Sorry, the form could not be sent. Please email <a href="mailto:info@vanguardhealthgroup.com.au" class="form-link">info@vanguardhealthgroup.com.au</a> or call <a href="tel:+61423455869" class="form-link">0423 455 869</a>.</p>
+              </div>
               <div class="form-success" id="applySuccess" aria-live="polite" hidden>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 <p>Thank you for applying! To complete your application, please email your resume to <a href="mailto:info@vanguardhealthgroup.com.au?subject=Resume%20for%20job%20application" class="form-link">info@vanguardhealthgroup.com.au</a>.</p>

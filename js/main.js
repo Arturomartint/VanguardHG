@@ -96,33 +96,39 @@
     });
   }
 
-  /* ── Service Request Form ────────────────────────────────── */
-  const requestForm = document.getElementById('requestForm');
-  const formSuccess = document.getElementById('formSuccess');
+  /* ── Forms (Web3Forms) ───────────────────────────────────────
+     The access key comes from content/forms.json (Pages CMS: "Website settings").
+     Without a valid key the form shows the email/phone fallback instead of posting. */
+  const KEY_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-  if (requestForm && formSuccess) {
-    requestForm.addEventListener('submit', async function (e) {
+  function setupForm(form, successEl, errorEl, options) {
+    if (!form || !successEl || !errorEl) return;
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      if (!requestForm.checkValidity()) { requestForm.reportValidity(); return; }
+      if (!form.checkValidity()) { form.reportValidity(); return; }
 
-      const btn = requestForm.querySelector('button[type="submit"]');
+      successEl.hidden = true;
+      errorEl.hidden = true;
+      const key = (form.querySelector('[name="access_key"]') || {}).value || '';
+      if (!KEY_RE.test(key.trim())) { errorEl.hidden = false; return; }
+
+      const btn = form.querySelector('button[type="submit"]');
       const orig = btn.innerHTML;
       btn.disabled = true;
       btn.textContent = 'Submitting…';
 
       try {
-        const res  = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(requestForm) });
+        const res  = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form),
+        });
         const json = await res.json();
-        if (json.success) {
-          requestForm.reset();
-          formSuccess.hidden = false;
-          formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          setTimeout(() => { formSuccess.hidden = true; }, 7000);
-        } else {
-          alert('Something went wrong. Please email us at info@vanguardhealthgroup.com.au');
-        }
-      } catch {
-        alert('Something went wrong. Please email us at info@vanguardhealthgroup.com.au');
+        if (!json.success) throw new Error(json.message || 'Submission failed');
+        form.reset();
+        successEl.hidden = false;
+        successEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        if (options.autoHide) setTimeout(() => { successEl.hidden = true; }, options.autoHide);
+      } catch (err) {
+        errorEl.hidden = false;
       } finally {
         btn.disabled = false;
         btn.innerHTML = orig;
@@ -130,39 +136,12 @@
     });
   }
 
-  /* ── Apply Form ──────────────────────────────────────────── */
-  const applyForm    = document.getElementById('applyForm');
-  const applySuccess = document.getElementById('applySuccess');
-
-  if (applyForm && applySuccess) {
-    applyForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (!applyForm.checkValidity()) { applyForm.reportValidity(); return; }
-
-      const btn = applyForm.querySelector('button[type="submit"]');
-      const orig = btn.innerHTML;
-      btn.disabled = true;
-      btn.textContent = 'Submitting…';
-
-      try {
-        const res  = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: new FormData(applyForm) });
-        const json = await res.json();
-        if (json.success) {
-          applyForm.reset();
-          // Stays visible (no auto-hide): it holds the email address for sending the resume.
-          applySuccess.hidden = false;
-          applySuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        } else {
-          alert('Something went wrong. Please email us at info@vanguardhealthgroup.com.au');
-        }
-      } catch {
-        alert('Something went wrong. Please email us at info@vanguardhealthgroup.com.au');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = orig;
-      }
-    });
-  }
+  // Request a Service: success message hides after 7s.
+  setupForm(document.getElementById('requestForm'), document.getElementById('formSuccess'),
+            document.getElementById('requestError'), { autoHide: 7000 });
+  // Apply: success stays visible (it holds the address for sending a resume).
+  setupForm(document.getElementById('applyForm'), document.getElementById('applySuccess'),
+            document.getElementById('applyError'), {});
 
   /* ── Interactive hover buttons ───────────────────────────── */
   const ARROW_SVG =

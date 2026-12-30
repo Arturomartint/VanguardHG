@@ -218,6 +218,18 @@ input, select, textarea { font-family: inherit; }
   transform: translateY(-1px);
 }
 
+/* Secondary — white with green-dark text (restored: still used by Request + Services buttons) */
+.btn-secondary {
+  background: var(--white);
+  color: var(--green-dark);
+  box-shadow: var(--btn-shadow-base), inset 0 0 0 1px rgba(0,110,15,.2);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--green-bg);
+  box-shadow: var(--btn-shadow-base), inset 0 0 0 1px var(--green-dark);
+  transform: translateY(-1px);
+}
+
 /* Outline light — for dark backgrounds */
 .btn-outline {
   background: transparent;
@@ -1927,3 +1939,18 @@ input, select, textarea { font-family: inherit; }
 .step-number { flex-shrink:0; width:2rem; height:2rem; background:var(--green-main); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:.8rem; font-weight:800; }
 .step-title { font-size:.9rem; color:var(--gray-900); display:block; margin-bottom:.2rem; }
 .step-text { font-size:.84rem; color:var(--text-muted); }
+
+/* Form error / fallback message (same shape as .form-success) */
+.form-error {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  background: #fdf2f2;
+  border: 1px solid #f3c4c4;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-top: 1rem;
+}
+.form-error[hidden] { display: none; }
+.form-error svg { width: 1.25rem; height: 1.25rem; color: #b42318; flex-shrink: 0; }
+.form-error p { font-size: .9rem; font-weight: 600; color: #7a271a; }

@@ -130,18 +130,19 @@
           <!-- Form -->
           <div class="form-card">
             <form class="request-form" id="requestForm" novalidate>
-              <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_KEY" />
+              <input type="hidden" name="access_key" value="{{ forms.web3forms_key }}" />
+              <input type="hidden" name="from_name" value="Vanguard Health Group website" />
               <input type="hidden" name="subject" value="New Service Request: Vanguard Health Group" />
               <input type="hidden" name="redirect" value="false" />
               <input type="checkbox" name="botcheck" class="form-botcheck" tabindex="-1" aria-hidden="true" />
               <div class="form-row">
                 <div class="form-group">
                   <label for="fullName">Full Name <span aria-hidden="true">*</span></label>
-                  <input type="text" id="fullName" name="fullName" required autocomplete="name" placeholder="Your full name" />
+                  <input type="text" id="fullName" name="name" required autocomplete="name" placeholder="Your full name" />
                 </div>
                 <div class="form-group">
                   <label for="orgName">Organisation Name</label>
-                  <input type="text" id="orgName" name="orgName" autocomplete="organization" placeholder="If applicable" />
+                  <input type="text" id="orgName" name="Organisation" autocomplete="organization" placeholder="If applicable" />
                 </div>
               </div>
               <div class="form-row">
@@ -151,16 +152,16 @@
                 </div>
                 <div class="form-group">
                   <label for="phone">Phone Number <span aria-hidden="true">*</span></label>
-                  <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+61 4xx xxx xxx" />
+                  <input type="tel" id="phone" name="Phone" required autocomplete="tel" placeholder="+61 4xx xxx xxx" />
                 </div>
               </div>
               <div class="form-row">
                 <div class="form-group">
                   <label for="serviceType">Service Required <span aria-hidden="true">*</span></label>
-                  <select id="serviceType" name="serviceType" required>
+                  <select id="serviceType" name="Service required" required>
                     <option value="" disabled selected>Select a service</option>
-                    <option value="nursing">Nursing</option>
-                    <option value="support-workers">Support Workers</option>
+                    <option value="Nursing">Nursing</option>
+                    <option value="Support Workers">Support Workers</option>
 
                   </select>
                 </div>
@@ -168,20 +169,20 @@
               <div class="form-row">
                 <div class="form-group">
                   <label for="location">Location / Service Area <span aria-hidden="true">*</span></label>
-                  <input type="text" id="location" name="location" required placeholder="e.g. Melbourne, VIC" />
+                  <input type="text" id="location" name="Location" required placeholder="e.g. Melbourne, VIC" />
                 </div>
                 <div class="form-group">
                   <label for="startDate">Preferred Start Date</label>
-                  <input type="date" id="startDate" name="startDate" />
+                  <input type="date" id="startDate" name="Preferred start date" />
                 </div>
               </div>
               <div class="form-group">
                 <label for="details">Additional Details / Specific Requirements</label>
-                <textarea id="details" name="details" rows="4" placeholder="Describe your specific needs, requirements, or any other relevant information..."></textarea>
+                <textarea id="details" name="Details" rows="4" placeholder="Describe your specific needs, requirements, or any other relevant information..."></textarea>
               </div>
               <div class="form-group form-group--checkbox">
                 <label class="checkbox-label">
-                  <input type="checkbox" id="consent" name="consent" required aria-required="true" />
+                  <input type="checkbox" id="consent" name="Privacy consent" value="Yes" required aria-required="true" />
                   <span class="checkbox-custom" aria-hidden="true"></span>
                   <span>I consent to Vanguard Health Group collecting and using my personal information to process this service request in accordance with the Privacy Policy. <span aria-hidden="true">*</span></span>
                 </label>
@@ -190,6 +191,10 @@
                 Submit Request
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
               </button>
+              <div class="form-error" id="requestError" role="alert" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <p>Sorry, the form could not be sent. Please email <a href="mailto:info@vanguardhealthgroup.com.au" class="form-link">info@vanguardhealthgroup.com.au</a> or call <a href="tel:+61423455869" class="form-link">0423 455 869</a>.</p>
+              </div>
               <div class="form-success" id="formSuccess" aria-live="polite" hidden>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                 <p>Thank you! We will be in touch within one business day.</p>
